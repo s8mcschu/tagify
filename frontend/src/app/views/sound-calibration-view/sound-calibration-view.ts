@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Session } from '../../services/session';
 import { Web } from '../../services/web';
@@ -11,6 +11,7 @@ import { MatButtonModule } from '@angular/material/button';
   selector: 'app-sound-calibration-view',
   imports: [MatFormFieldModule, FormsModule, MatInputModule, MatButtonModule],
   templateUrl: './sound-calibration-view.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './sound-calibration-view.scss'
 })
 export class SoundCalibrationView implements OnInit, OnDestroy {

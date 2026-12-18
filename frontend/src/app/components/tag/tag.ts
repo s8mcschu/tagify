@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, signal } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Observable, Subscription } from 'rxjs';
 import { environment as env } from '../../../../environments/environment';
 import { MatIconModule } from '@angular/material/icon';
@@ -9,6 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
   imports: [MatIconModule],
   templateUrl: './tag.html',
   styleUrl: './tag.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     '[style.--dup-duration]': 'animationDuration'
   }

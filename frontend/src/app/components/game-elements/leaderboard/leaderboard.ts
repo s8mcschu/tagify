@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output  } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog, MatDialogConfig, MatDialogModule } from '@angular/material/dialog';
 import { Observable, Subscription } from 'rxjs';
 import { TaggingEvents } from '../../../services/tagging-events';
@@ -9,6 +9,7 @@ import { Tutorial } from './tutorial/tutorial';
   selector: 'app-leaderboard',
   imports: [MatDialogModule],
   templateUrl: './leaderboard.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './leaderboard.scss'
 })
 export class Leaderboard implements GameElementComponent, OnInit, OnDestroy {

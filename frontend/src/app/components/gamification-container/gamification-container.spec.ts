@@ -14,6 +14,8 @@ describe('GamificationContainer', () => {
 
     fixture = TestBed.createComponent(GamificationContainer);
     component = fixture.componentInstance;
+    // The app only renders this container for a concrete game element (never 'NONE').
+    fixture.componentRef.setInput('gamification', 'POINTS');
     fixture.detectChanges();
   });
 

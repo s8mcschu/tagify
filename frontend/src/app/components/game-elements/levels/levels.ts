@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnDestroy, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog, MatDialogConfig, MatDialogModule } from '@angular/material/dialog';
 import { Observable, Subscription } from 'rxjs';
 import { TaggingEvents } from '../../../services/tagging-events';
@@ -9,6 +9,7 @@ import { Tutorial } from './tutorial/tutorial';
   selector: 'app-levels',
   imports: [],
   templateUrl: './levels.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './levels.scss'
 })
 export class Levels implements GameElementComponent, OnInit, OnDestroy {

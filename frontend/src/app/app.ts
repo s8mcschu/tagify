@@ -1,6 +1,6 @@
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterOutlet } from '@angular/router';
-import { Component, HostListener, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
 import { environment as env, environment } from '../../environments/environment';
@@ -20,6 +20,7 @@ import { ScreenTooSmallView } from './views/screen-too-small-view/screen-too-sma
   selector: 'app-root',
   imports: [RouterOutlet, MatToolbarModule, MatProgressBarModule, MatCardModule, MatIconModule, ScreenTooSmallView],
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.scss'
 })
 export class App implements OnInit, OnDestroy {

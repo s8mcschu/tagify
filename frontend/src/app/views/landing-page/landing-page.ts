@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Session } from '../../services/session';
 import { Web } from '../../services/web';
@@ -12,6 +12,7 @@ import { MatButtonModule } from '@angular/material/button';
   selector: 'app-landing-page',
   imports: [MatInputModule, MatCheckboxModule, FormsModule, MatButtonModule],
   templateUrl: './landing-page.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './landing-page.scss'
 })
 export class LandingPage implements OnInit, OnDestroy {

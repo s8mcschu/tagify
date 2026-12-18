@@ -1,5 +1,6 @@
-import { Component, OnInit, NgZone, OnDestroy, signal } from '@angular/core';
-import { Model, SurveyNG, StylesManager } from "survey-angular";
+import { Component, OnInit, NgZone, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Model } from "survey-core";
+import { SurveyModule } from "survey-angular-ui";
 import { Session } from '../../services/session';
 import { QuestionnaireMapper } from '../../types/Questionnaires';
 import { Web } from '../../services/web';
@@ -8,21 +9,21 @@ import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-questionnaire-view',
-  imports: [MatButtonModule],
+  imports: [MatButtonModule, SurveyModule],
   templateUrl: './questionnaire-view.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './questionnaire-view.scss'
 })
 export class QuestionnaireView implements OnInit, OnDestroy {
 
   disableButton = signal(false);
+  protected _survey: Model;
 
   private requestSubscription: Subscription;
-  private _survey: Model
   private _questionnaires: string[]
   private _page: number;
 
   constructor(private _session: Session, private _webService: Web, private _ngZone: NgZone) {
-    StylesManager.applyTheme("defaultV2");
     this._survey = new Model();
     this._questionnaires = [];
     this._page = 1;
@@ -39,10 +40,11 @@ export class QuestionnaireView implements OnInit, OnDestroy {
         pages: this._questionnaires.map(questionnaire => QuestionnaireMapper[questionnaire])
       });
       this._survey.showCompletedPage = false;
+      // Off by default since SurveyJS v2; keep the numbering participants saw before
+      this._survey.showQuestionNumbers = true;
       this._survey.showNavigationButtons = false;
     
       this._survey.onComplete.add(() => this.onSurveyCompletion());
-      SurveyNG.render("survey-container", { model: this._survey });
     }
   }
 

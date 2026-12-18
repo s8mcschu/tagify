@@ -42,7 +42,8 @@
   {
     "page": "survey",
     "content": [
-      "demographics"
+      "demographics",
+      "imi"
     ]
   },
   {

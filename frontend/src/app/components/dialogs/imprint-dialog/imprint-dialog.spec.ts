@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ImprintDialog } from './imprint-dialog';
+import { ImprintDialogComponent } from './imprint-dialog';
 
-describe('ImprintDialog', () => {
-  let component: ImprintDialog;
-  let fixture: ComponentFixture<ImprintDialog>;
+describe('ImprintDialogComponent', () => {
+  let component: ImprintDialogComponent;
+  let fixture: ComponentFixture<ImprintDialogComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ImprintDialog]
+      imports: [ImprintDialogComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ImprintDialog);
+    fixture = TestBed.createComponent(ImprintDialogComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

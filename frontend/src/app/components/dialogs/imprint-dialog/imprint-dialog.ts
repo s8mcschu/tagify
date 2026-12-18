@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { environment as env } from '../../../../../environments/environment';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -8,6 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
   selector: 'app-imprint-dialog',
   imports: [MatDialogModule, MatButtonModule],
   templateUrl: './imprint-dialog.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./imprint-dialog.scss']
 })
 export class ImprintDialogComponent {
