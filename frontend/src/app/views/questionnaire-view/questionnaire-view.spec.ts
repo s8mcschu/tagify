@@ -8,6 +8,13 @@ describe('QuestionnaireView', () => {
   let fixture: ComponentFixture<QuestionnaireView>;
 
   beforeEach(async () => {
+    // jsdom lacks ResizeObserver, which survey-angular-ui uses for scroll/layout.
+    vi.stubGlobal('ResizeObserver', class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    });
+
     await TestBed.configureTestingModule({
       imports: [QuestionnaireView],
       // Session navigates to its current step on creation; let any URL resolve.

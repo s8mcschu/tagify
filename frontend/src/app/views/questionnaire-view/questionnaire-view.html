@@ -1,5 +1,5 @@
 <div class="container">
-  <div id="survey-container"></div>
+  <survey id="survey-container" [model]="_survey"></survey>
   <div class="navigation">
     @if(notFirstPage) {
          <button color="primary" class="align-left" (click)="previousPage()" mat-raised-button>Previous</button>
