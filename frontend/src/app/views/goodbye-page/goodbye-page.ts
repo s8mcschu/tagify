@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Session } from '../../services/session';
 import { EndPageDescriptor } from '../../types/Step';
 import { environment } from '../../../../environments/environment';
@@ -7,6 +7,7 @@ import { environment } from '../../../../environments/environment';
   selector: 'app-goodbye-page',
   imports: [],
   templateUrl: './goodbye-page.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './goodbye-page.scss'
 })
 export class GoodbyePage implements OnInit {

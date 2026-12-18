@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogModule } from '@angular/material/dialog';
 import { environment as env } from '../../../../../environments/environment';
 import { MatButtonModule } from '@angular/material/button';
@@ -8,6 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
   selector: 'app-data-privacy-dialog',
   imports: [MatDialogModule, MatButtonModule],
   templateUrl: './data-privacy-dialog.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './data-privacy-dialog.scss'
 })
 export class DataPrivacyDialog {

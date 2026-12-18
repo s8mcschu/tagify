@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Session } from '../../services/session';
 import { Web } from '../../services/web';
@@ -9,6 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
   selector: 'app-instruction-view',
   imports: [MatButtonModule],
   templateUrl: './instruction-view.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './instruction-view.scss'
 })
 export class InstructionView implements OnInit, OnDestroy {

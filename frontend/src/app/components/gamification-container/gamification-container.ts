@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogConfig } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 import { GameElementHost } from '../../directives/game-element-host';
@@ -9,6 +9,7 @@ import { GameElementComponent } from '../game-elements/game-element-component';
   selector: 'app-gamification-container',
   imports: [GameElementHost],
   templateUrl: './gamification-container.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './gamification-container.scss'
 })
 export class GamificationContainer implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, NgZone, OnDestroy, signal } from '@angular/core';
+import { Component, OnInit, NgZone, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Model, SurveyNG, StylesManager } from "survey-angular";
 import { Session } from '../../services/session';
 import { QuestionnaireMapper } from '../../types/Questionnaires';
@@ -10,6 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
   selector: 'app-questionnaire-view',
   imports: [MatButtonModule],
   templateUrl: './questionnaire-view.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './questionnaire-view.scss'
 })
 export class QuestionnaireView implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, signal } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog, MatDialogConfig, MatDialogModule } from '@angular/material/dialog';
 import { Observable, Subscription } from 'rxjs';
 import { TaggingEvents } from '../../../services/tagging-events';
@@ -15,6 +15,7 @@ type Layout = "circle" | "box";
   selector: 'app-points',
   imports: [MatDialogModule, NgClass, CountTo],
   templateUrl: './points.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './points.scss'
 })
 export class Points implements GameElementComponent, OnInit, OnDestroy {

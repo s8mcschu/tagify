@@ -1,4 +1,4 @@
-import { AfterViewChecked, Component, ElementRef, EventEmitter, HostListener, Input, model, OnDestroy, OnInit, Output, signal, ViewChild } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, EventEmitter, HostListener, Input, model, OnDestroy, OnInit, Output, signal, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Observable, Subject, Subscription } from 'rxjs';
 import { TaggingEvents } from '../..//services/tagging-events';
@@ -25,6 +25,7 @@ const SEPARATORS = [
   imports: [MatIconModule, MatFormFieldModule, FormsModule, MatButtonModule, MatInputModule, Tag],
   templateUrl: './tagging-container.html',
   styleUrl: './tagging-container.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     '[style.--remove-tag-duration]': 'removeTagDuration'
   }

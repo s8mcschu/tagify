@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, signal } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Observable, Subscription } from 'rxjs';
@@ -15,6 +15,7 @@ import { environment as env } from '../../../../../environments/environment';
   imports: [MatTooltipModule, NgClass],
   templateUrl: './badges.html',
   styleUrl: './badges.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     '[style.--unlock-duration]': 'unlockDuration'
   }

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { environment as env } from '../../../../environments/environment';
 import { Session } from '../../services/session';
 import { TaggingEvents} from '../../services/tagging-events';
@@ -19,6 +19,7 @@ import { CeilPipe } from "../../pipes/ceil-pipe";
   imports: [MatProgressBarModule, ImageContainer, TaggingContainer, GamificationContainer, TimeConverterPipe, CeilPipe],
   templateUrl: './tagging-view.html',
   styleUrl: './tagging-view.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     '[style.--flip-duration]': 'flipDuration'
   }

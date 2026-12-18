@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Observable, Subscription } from 'rxjs';
 import { TaggingEvents } from '../../../services/tagging-events';
@@ -12,6 +12,7 @@ import { Badges } from '../badges/badges';
   selector: 'app-points-and-badges',
   imports: [Points, Badges],
   templateUrl: './points-and-badges.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './points-and-badges.scss'
 })
 export class PointsAndBadges implements GameElementComponent, OnInit, OnDestroy  {

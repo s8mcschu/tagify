@@ -6,7 +6,7 @@ Tags can be separated either by pressing SPACE, ENTER or the <mat-icon>add</mat-
       <app-tag 
         animate.leave="remove-tag-leave"
         [value]="tag.value"
-        [triggerDuplicateEvent]="tag.duplicateSubject?.asObservable()"
+        [triggerDuplicateEvent]="$safeNavigationMigration(tag.duplicateSubject?.asObservable())"
         (onDeleteTag)="onDeleteTag($event)">
       </app-tag>
     }

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Observable, Subscription } from 'rxjs';
 import { Tutorial } from './tutorial/tutorial';
@@ -8,6 +8,7 @@ import { Tutorial } from './tutorial/tutorial';
   selector: 'app-image-container',
   imports: [],
   templateUrl: './image-container.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './image-container.scss'
 })
 export class ImageContainer implements OnInit, OnDestroy {
