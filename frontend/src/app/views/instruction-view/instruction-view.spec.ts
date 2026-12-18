@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { InstructionView } from './instruction-view';
@@ -8,7 +9,9 @@ describe('InstructionView', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [InstructionView]
+      imports: [InstructionView],
+      // Session navigates to its current step on creation; let any URL resolve.
+      providers: [provideRouter([{ path: '**', children: [] }])]
     })
     .compileComponents();
 

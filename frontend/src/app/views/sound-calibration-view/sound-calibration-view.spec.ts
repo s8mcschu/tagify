@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SoundCalibrationView } from './sound-calibration-view';
@@ -8,7 +9,9 @@ describe('SoundCalibrationView', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SoundCalibrationView]
+      imports: [SoundCalibrationView],
+      // Session navigates to its current step on creation; let any URL resolve.
+      providers: [provideRouter([{ path: '**', children: [] }])]
     })
     .compileComponents();
 
